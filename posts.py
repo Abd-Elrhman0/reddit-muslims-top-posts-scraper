@@ -9,8 +9,15 @@ headers = {
     'User-Agent': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:147.0) Gecko/20100101 Firefox/147.0'
 }
 
-# Send a GET request to the Reddit API
-response = requests.get(url, headers=headers)
+
+# Check if the request was successful
+try:
+    # Send a GET request to the Reddit API
+    response = requests.get(url, headers=headers)
+
+except requests.exceptions.RequestException as e:
+    print(f"An error occurred: {e}")
+    exit(1)
 
 # Convert the response to JSON
 json_data = response.json()
